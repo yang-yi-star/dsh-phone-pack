@@ -1,0 +1,11 @@
+{
+  "name": "dsh-phone-pack",
+  "version": "1.2.0",
+  "description": "黑塔女士 · 全权限预设智能体（手机端 DSH 用 Cordis bundle）",
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
