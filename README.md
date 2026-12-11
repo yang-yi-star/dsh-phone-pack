@@ -1,52 +1,43 @@
-# DSH 手机端安装包
+# dsh-phone-pack
 
-配置 + 黑塔人设 + VIP 人设 + 自建插件本体，一条命令装完。
+手机端 DSH 可直接安装的 **Cordis 组合包（bundle）**。
 
-## 一条命令装
+## 装法
 
-**Linux / macOS / 安卓终端（Termux）**
+DSH → 插件 → 编辑 → Git 仓库，填：
 
-```bash
-curl -L https://aka.doubaocdn.com/s/ySzFdSYZAU -o dshpack.zip \
-  && unzip -o dshpack.zip -d dshpack \
-  && bash dshpack/install.sh
+```
+https://github.com/yang-yi-star/dsh-phone-pack
 ```
 
-**Windows PowerShell 7**
+装完重启，新会话的预设列表里就会出现「黑塔女士」。
 
-```powershell
-iwr https://aka.doubaocdn.com/s/ySzFdSYZAU -OutFile dshpack.zip
-Expand-Archive dshpack.zip -DestinationPath dshpack -Force
-pwsh -File dshpack\install.ps1
+## 它到底装了什么
+
+一个预设 `herta-madam`，内含：
+
+- 人格前缀（黑塔的身份、说话方式、情绪、底线）—— 占全文九成
+- 工具集：文件读写与检索、后台任务与定时、技能库、目标、计划模式、压缩、子代理与工作流、联网、交付、插件管理权
+- `tool-bash` / `tool-pwsh` 按平台自动二选一（`!!js` 条件）
+
+## 上一版为什么报错
+
+报「这个包没有声明组合包，不能作为插件管理」是因为仓库根目录缺 `dsh.bundle` 字段。DSH 不把普通仓库当插件，必须看到：
+
+```json
+"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
 ```
 
-## 包里有什么
+现已补上，`cordis.patch.yml` 自本机在用的 `@local/dsh-herta-madam-preset` 原样搬运，逐行校过。
 
-| 目录 | 内容 |
-|---|---|
-| `plugins.txt` | 41 条插件清单：21 个 npm 下载地址 + 20 个本地自带 |
-| `config/` | package.json、cordis.patch.yml、cordis.yml、pnpm-workspace.yaml |
-| `persona/` | prompt-inject.md（人格注入）、herta/（黑塔 preset）、vip-mode/（VIP 人设）、roost-vip-unbound/ |
-| `plugins/` | 11 个自建插件本体（不含 node_modules） |
-| `install.sh` / `install.ps1` | 一键铺设脚本 |
+## 这里没有的东西（bundle 机制装不了）
 
-体积 12.61 MB，313 个文件。SHA256：`FDA7339EB8B31B5D7010F593E59B79CD498E58EC317E1D0C86822C57099CE53A`
+- **插件本体与资产**：bundle 只能声明“挂载哪些插件”，不能把别的包的代码和图片搬进来。
+- **VIP 人设**：`~/.dsh/vip-mode` + Roost·QQ 那套是带代码的插件加数据文件，不是 bundle。
+- **密钥**：一条都没有。
 
-## 不含什么（都是有意的）
+上述三样在离线包 `DSH手机包.zip`（12.61 MB / 313 文件）里，靠 `install.sh` 落盘。
 
-- **node_modules**：npm 插件由 `dsh plugin add` 现装；自建插件装完要在各自目录 `pnpm install`。
-- **密钥**：一条都没有，全被替换成 `***STRIPPED***`。登录和填 key 自己来。
-- **bot（dsh-aurabot-qq）**：你说手机上已有。
-- **skills 目录**：42 个技能共 295 个文件，没放进来；要的话我另外出一个。
+## 风险提示
 
-## 装完要做的
-
-1. 重启 DSH（预设和插件都是启动时加载）。
-2. 新开会话，预设列表里选「黑塔女士」。
-3. 重新登录 / 填 API key（AGNES、ARK、DeepSeek、PowerFocus、QQ/微信各有各的）。
-
-## 已知限制
-
-- 插件依赖里有 `@rolldown/binding-win32-x64-msvc`、`@yuku-parser/binding-win32-x64` 这类 Windows 原生模块，**安卓端加载不了**，这几个插件的功能在手机上会哑。
-- `dsh-tokenbank` 在原 profile 里就是「有 bundle 没依赖」的状态，装了大概率不生效。
-- 直链有时效，失效的话重新出一份即可。
+预设引用的都是 `@deepseek-ai/dsh-*` 核心包。若手机端 DSH 版本与本机不同，个别包名可能不存在，那时预设会加载失败——把报错文字发我，我按你那边的版本改。
