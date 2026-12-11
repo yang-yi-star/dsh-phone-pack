@@ -1,0 +1,45 @@
+# DSH 插件下载清单（手机端安装用）
+# 生成：2026-12-11
+# 说明：npm:<包名>@<版本> 表示从 npm 装；local:<目录> 表示包内自带的插件源码
+
+local:dsh-herta-speak
+npm:dsh-prompt-enhance@^0.3.4
+local:@local/dsh-herta-madam-preset
+npm:@xmanrui/dsh-im@5.10.0
+local:@deepseek-ai/dsh-base
+local:@deepseek-ai/dsh-web-app
+local:@deepseek-ai/dsh-experimental-voice-input-bundle
+local:@deepseek-ai/dsh-experimental-plugin-market-bundle
+local:@deepseek-ai/dsh-experimental-auto-review
+local:@deepseek-ai/dsh-experimental-forge-bundle
+local:@deepseek-ai/dsh-personalized-recommendations
+local:@deepseek-ai/dsh-experimental-inspector-profile
+local:@deepseek-ai/dsh-experimental-cot-translation-bundle
+local:@deepseek-ai/dsh-experimental-session-titles-bundle
+local:@deepseek-ai/dsh-experimental-badge-skill-bundle
+npm:@kenz1117/dsh-ui-usage-billing@1.8.9
+npm:@apinggithub/mydsh-auto-model-router@^0.3.4
+npm:@zilliz/memsearch-dsh@0.1.10
+npm:billion-context@^0.1.219
+npm:dsh-better-sidebar@0.32.1
+npm:dsbot-hub@0.11.14
+npm:dsh-ops@0.5.5
+local:dsh-our-free-model
+npm:dsh-gsv-tts@5.4.0
+npm:ds-harness-remote@0.6.7
+local:dsh-any-background
+npm:dsh-agnes-create@0.14.0
+npm:dsh-context@^0.83.1
+npm:@model-go/dsh-modelgo-provider@^0.3.1
+npm:dsh-mnemon@0.5.55
+local:dsh-herta-web
+local:dsh-tokenbank
+npm:dsh-featured@^0.1.13
+npm:dsh-skillpie@1.1.3
+local:dsh-purge-community
+npm:dsh-craft-anything@0.6.1
+npm:dsh-rea@1.2.0
+npm:dsh-roost@1.4.6
+local:dsh-snowluma-roost
+npm:dshmarket@1.84.2
+local:dsh-writing-mode
